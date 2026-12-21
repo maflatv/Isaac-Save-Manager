@@ -30,6 +30,7 @@ namespace IsaacSaveManager
             ["col.file"] = "Fichier",
 
             ["status.missing"] = "Vide",
+            ["status.legacyName"] = "Vide (un ancien {0} est présent mais le jeu ne le lit pas : importez-le dans cet emplacement)",
             ["status.ok"] = "Valide",
             ["status.olderPlus"] = "Valide (ancien format Rep+)",
             ["status.wrongVersion"] = "Contient une sauvegarde de {0}",
@@ -85,7 +86,7 @@ namespace IsaacSaveManager
             ["dlg.export"] = "Enregistrer une copie sous (le type choisit la version)",
             ["dlg.folder"] = "Choisissez le dossier qui contient les sauvegardes",
             ["filter.dat"] = "Sauvegardes d'Isaac (*.dat)|*.dat|Tous les fichiers (*.*)|*.*",
-            ["filter.backup"] = "Sauvegardes de cet emplacement|*_{0}|Tous les fichiers (*.*)|*.*",
+            ["filter.backup"] = "Sauvegardes de cet emplacement|*{0}|Tous les fichiers (*.*)|*.*",
             ["filter.export"] = "Sauvegarde Repentance+ (*.dat)|*.dat|Sauvegarde Repentance (*.dat)|*.dat",
 
             ["msg.selectSlot"] = "Sélectionnez d'abord un emplacement dans la liste.",

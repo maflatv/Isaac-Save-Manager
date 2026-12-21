@@ -30,6 +30,7 @@ namespace IsaacSaveManager
             ["col.file"] = "Arquivo",
 
             ["status.missing"] = "Vazio",
+            ["status.legacyName"] = "Vazio (há um {0} antigo que o jogo não lê: importe-o neste slot)",
             ["status.ok"] = "Válido",
             ["status.olderPlus"] = "Válido (formato Rep+ antigo)",
             ["status.wrongVersion"] = "Contém um save de {0}",
@@ -85,7 +86,7 @@ namespace IsaacSaveManager
             ["dlg.export"] = "Salvar cópia como (o tipo escolhe a versão)",
             ["dlg.folder"] = "Escolha a pasta onde estão os saves",
             ["filter.dat"] = "Saves do Isaac (*.dat)|*.dat|Todos os arquivos (*.*)|*.*",
-            ["filter.backup"] = "Backups deste slot|*_{0}|Todos os arquivos (*.*)|*.*",
+            ["filter.backup"] = "Backups deste slot|*{0}|Todos os arquivos (*.*)|*.*",
             ["filter.export"] = "Save do Repentance+ (*.dat)|*.dat|Save do Repentance (*.dat)|*.dat",
 
             ["msg.selectSlot"] = "Selecione primeiro um slot na lista.",

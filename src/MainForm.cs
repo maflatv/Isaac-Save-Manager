@@ -17,6 +17,7 @@ namespace IsaacSaveManager
         public SaveFile File;      // null si no existe o no se puede leer
         public string Error;       // texto ya traducido, o null
         public bool Exists;
+        public string Legacy;      // rep+/rep_ en Documentos que el juego no lee (escrito por la 1.0.x), o null
     }
 
     sealed class MainForm : Form
@@ -273,7 +274,7 @@ namespace IsaacSaveManager
                             row.File == null ? "" : AchText(row.File.Summarize()),
                             row.File == null ? "" : I18n.T(row.File.Summarize().DeadGod ? "yes" : "no"),
                             row.Exists ? System.IO.File.GetLastWriteTime(row.Path).ToString("g") : "",
-                            SaveLocation.FileName(v, slot),
+                            loc.FileNameFor(v, slot),
                         }) { Tag = row };
                         if (row.Error != null) item.ForeColor = Color.Firebrick;
                         else if (!row.Exists) item.ForeColor = SystemColors.GrayText;
@@ -289,7 +290,12 @@ namespace IsaacSaveManager
         {
             var row = new SlotRow { Location = loc, Version = v, Slot = slot, Path = loc.PathFor(v, slot) };
             row.Exists = System.IO.File.Exists(row.Path);
-            if (!row.Exists) return row;
+            if (!row.Exists)
+            {
+                string legacy = loc.LegacyPathFor(v, slot);
+                if (legacy != null && System.IO.File.Exists(legacy)) row.Legacy = legacy;
+                return row;
+            }
             try { row.File = SaveFile.Load(row.Path); }
             catch (SaveFormatException ex) { row.Error = I18n.T(ex.Key); }
             catch (Exception ex) { row.Error = I18n.T("err.read", ex.Message); }
@@ -298,7 +304,7 @@ namespace IsaacSaveManager
 
         static string StatusText(SlotRow row)
         {
-            if (!row.Exists) return I18n.T("status.missing");
+            if (!row.Exists) return row.Legacy != null ? I18n.T("status.legacyName", System.IO.Path.GetFileName(row.Legacy)) : I18n.T("status.missing");
             if (row.Error != null) return row.Error;
             if (row.File.Version != row.Version) return I18n.T("status.wrongVersion", I18n.VersionName(row.File.Version));
             if (row.Version == GameVersion.RepentancePlus &&
@@ -397,7 +403,7 @@ namespace IsaacSaveManager
             using (var dlg = new OpenFileDialog())
             {
                 dlg.Title = I18n.T(fromBackup ? "dlg.restore" : "dlg.openSave");
-                dlg.Filter = fromBackup ? I18n.T("filter.backup", SaveLocation.FileName(row.Version, row.Slot)) : I18n.T("filter.dat");
+                dlg.Filter = fromBackup ? I18n.T("filter.backup", "persistentgamedata" + row.Slot + ".dat") : I18n.T("filter.dat");
                 if (fromBackup) { Directory.CreateDirectory(BackupDir); dlg.InitialDirectory = BackupDir; }
                 if (dlg.ShowDialog(this) != DialogResult.OK) return;
                 var src = LoadOrReport(dlg.FileName);

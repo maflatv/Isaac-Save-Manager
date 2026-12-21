@@ -30,6 +30,7 @@ namespace IsaacSaveManager
             ["col.file"] = "Archivo",
 
             ["status.missing"] = "Vacía",
+            ["status.legacyName"] = "Vacía (hay un {0} antiguo que el juego no lee: impórtalo en esta ranura)",
             ["status.ok"] = "Correcta",
             ["status.olderPlus"] = "Correcta (formato Rep+ antiguo)",
             ["status.wrongVersion"] = "Contiene un guardado de {0}",
@@ -85,7 +86,7 @@ namespace IsaacSaveManager
             ["dlg.export"] = "Guardar copia como (el tipo elige la versión)",
             ["dlg.folder"] = "Elige la carpeta donde están los guardados",
             ["filter.dat"] = "Guardados de Isaac (*.dat)|*.dat|Todos los archivos (*.*)|*.*",
-            ["filter.backup"] = "Copias de esta ranura|*_{0}|Todos los archivos (*.*)|*.*",
+            ["filter.backup"] = "Copias de esta ranura|*{0}|Todos los archivos (*.*)|*.*",
             ["filter.export"] = "Guardado de Repentance+ (*.dat)|*.dat|Guardado de Repentance (*.dat)|*.dat",
 
             ["msg.selectSlot"] = "Selecciona primero una ranura de la lista.",

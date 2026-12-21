@@ -21,7 +21,19 @@ namespace IsaacSaveManager
         public string FolderFor(GameVersion v) =>
             Kind == LocationKind.Documents ? (v == GameVersion.RepentancePlus ? DocsRepPlus : DocsRep) : Folder;
 
-        public string PathFor(GameVersion v, int slot) => Path.Combine(FolderFor(v), FileName(v, slot));
+        public string PathFor(GameVersion v, int slot) => Path.Combine(FolderFor(v), FileNameFor(v, slot));
+
+        /// <summary>
+        /// Nombre que el juego usa en esta ubicación. En Documentos (Steam Cloud desactivado) cada versión tiene su
+        /// carpeta y el archivo va sin prefijo: «Loading Repentance PersistentGameData from disk: …/persistentgamedata1.dat».
+        /// Los prefijos rep_/rep+ solo existen en la nube de Steam, donde todas las versiones comparten carpeta.
+        /// </summary>
+        public string FileNameFor(GameVersion v, int slot) =>
+            Kind == LocationKind.Documents ? "persistentgamedata" + slot + ".dat" : FileName(v, slot);
+
+        /// <summary>Archivo con prefijo que las versiones 1.0.x escribían en Documentos y el juego no lee; null fuera de Documentos.</summary>
+        public string LegacyPathFor(GameVersion v, int slot) =>
+            Kind == LocationKind.Documents ? Path.Combine(FolderFor(v), FileName(v, slot)) : null;
 
         public static string FileName(GameVersion v, int slot) =>
             (v == GameVersion.RepentancePlus ? "rep+" : "rep_") + "persistentgamedata" + slot + ".dat";

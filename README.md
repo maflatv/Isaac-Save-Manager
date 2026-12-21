@@ -12,7 +12,7 @@ No es un mod y no modifica el juego. Es un solo `.exe` que no necesita instalaci
 > Sígueme en [YouTube](https://www.youtube.com/@MaflaTV) · [Twitch](https://www.twitch.tv/maflatv) · [TikTok](https://www.tiktok.com/@maflatv) · [Instagram](https://www.instagram.com/mafla.tv/) · [GitHub](https://github.com/maflatv).
 > Estos enlaces también están en la aplicación: en la barra inferior, en el menú *Ayuda* (*Apoyar en Ko-fi*, *Sígueme*, *Acerca de*) y en la ventana de preguntas frecuentes.
 
-**Descarga:** el `.exe` listo para usar está en [Releases](https://github.com/maflatv/Isaac-Save-Manager/releases).
+**Descarga:** baja `IsaacSaveManager.exe` de la [última versión](https://github.com/maflatv/Isaac-Save-Manager/releases/latest) y ábrelo; no hace falta instalar nada. El botón verde «Code» descarga el código fuente, no el programa.
 
 ## Steam Cloud: apagar antes, encender antes de jugar
 
@@ -170,6 +170,6 @@ The tool reads that setting and will not write to Steam folders while it is on. 
 
 **Rep vs Rep+:** the two versions differ in content, not just in file name. Repentance+ has 4 more achievements and 27 more event counters. Going Rep → Rep+ is lossless. Going Rep+ → Rep drops that extra data, and the tool warns you first.
 
-**Download:** get the ready-to-use `.exe` from [Releases](https://github.com/maflatv/Isaac-Save-Manager/releases).
+**Download:** get `IsaacSaveManager.exe` from the [latest release](https://github.com/maflatv/Isaac-Save-Manager/releases/latest) and run it; nothing to install. The green «Code» button downloads the source code, not the program.
 
 ☕ **Find it useful?** Support the project on **[Ko-fi](https://ko-fi.com/maflatv)**. Made by MaflaTV. Follow me on [YouTube](https://www.youtube.com/@MaflaTV) · [Twitch](https://www.twitch.tv/maflatv) · [TikTok](https://www.tiktok.com/@maflatv) · [Instagram](https://www.instagram.com/mafla.tv/) · [GitHub](https://github.com/maflatv).
