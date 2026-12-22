@@ -51,7 +51,7 @@ namespace IsaacSaveManager
         // Menú «Ayuda» y barra inferior con el enlace de Ko-fi.
         readonly MenuStrip menu = new MenuStrip();
         readonly ToolStripMenuItem mHelp = new ToolStripMenuItem(), mFaq = new ToolStripMenuItem { ShortcutKeys = Keys.F1 },
-            mGuide = new ToolStripMenuItem(), mKofi = new ToolStripMenuItem(), mFollow = new ToolStripMenuItem(), mAbout = new ToolStripMenuItem();
+            mGuide = new ToolStripMenuItem(), mTools = new ToolStripMenuItem(), mUnlock = new ToolStripMenuItem(), mKofi = new ToolStripMenuItem(), mFollow = new ToolStripMenuItem(), mAbout = new ToolStripMenuItem();
         readonly StatusStrip status = new StatusStrip { SizingGrip = false };
         readonly ToolStripStatusLabel kofiLabel = new ToolStripStatusLabel { IsLink = true, Spring = true, TextAlign = ContentAlignment.MiddleRight };
 
@@ -111,6 +111,8 @@ namespace IsaacSaveManager
             phases.PhaseClicked += i => ShowCloudGuide(i == 0 ? CloudGuideForm.StepTurnOff : i == 1 ? CloudGuideForm.StepManage : CloudGuideForm.StepTurnOn);
             Controls.Add(root);
             mHelp.DropDownItems.AddRange(new ToolStripItem[] { mFaq, mGuide, new ToolStripSeparator(), mKofi, mFollow, new ToolStripSeparator(), mAbout });
+            mTools.DropDownItems.Add(mUnlock);
+            menu.Items.Add(mTools);
             menu.Items.Add(mHelp);
             Controls.Add(menu);
             MainMenuStrip = menu;
@@ -127,6 +129,7 @@ namespace IsaacSaveManager
             Controls.Add(status);
             mFaq.Click += (s, e) => ShowHelp();
             mGuide.Click += (s, e) => ShowCloudGuide();
+            mUnlock.Click += (s, e) => UnlockAchievements();
             mKofi.Click += (s, e) => AppInfo.OpenKofi();
             mAbout.Click += (s, e) => { using (var f = new AboutForm()) f.ShowDialog(this); };
             kofiLabel.Click += (s, e) => AppInfo.OpenKofi();
@@ -186,6 +189,8 @@ namespace IsaacSaveManager
             btnAddFolder.Text = I18n.T("btn.addFolder");
             btnCloudHelp.Text = I18n.T("btn.cloudHelp");
             mHelp.Text = I18n.T("menu.help");
+            mTools.Text = I18n.T("menu.tools");
+            mUnlock.Text = I18n.T("menu.unlock");
             mFaq.Text = I18n.T("menu.faq");
             mGuide.Text = I18n.T("menu.cloudGuide");
             mKofi.Text = I18n.T("menu.kofi");
@@ -391,7 +396,7 @@ namespace IsaacSaveManager
         {
             var r = Selected();
             btnReplace.Enabled = btnRestore.Enabled = btnOpenFolder.Enabled = r != null;
-            btnCopyTo.Enabled = btnExport.Enabled = r?.File != null;
+            btnCopyTo.Enabled = btnExport.Enabled = mUnlock.Enabled = r?.File != null;
         }
 
         // ---------- acciones ----------
@@ -409,6 +414,25 @@ namespace IsaacSaveManager
                 var src = LoadOrReport(dlg.FileName);
                 if (src != null) WriteSlot(row, src, dlg.FileName);
             }
+        }
+
+        // Opción avanzada: logros de Daily Challenges y de juego en línea para quien no puede jugarlos.
+        void UnlockAchievements()
+        {
+            var row = Selected();
+            if (row?.File == null) { Info(I18n.T("msg.slotEmpty")); return; }
+            int[] ids;
+            using (var f = new UnlockForm(row.File, SlotLabel(row), SummaryText(row.File)))
+            {
+                if (f.ShowDialog(this) != DialogResult.OK || f.Selected.Length == 0) return;
+                ids = f.Selected;
+            }
+            var data = row.File.WithAchievements(ids);
+            WriteSlot(row, data, I18n.T("unl.origin"), true);
+            // WriteSlot puede cancelarse (juego abierto, Steam Cloud…): solo se anota si el archivo ya los tiene.
+            SaveFile now = null;
+            try { now = SaveFile.Load(row.Path); } catch { /* no escrito o ilegible: ya lo informó WriteSlot */ }
+            if (now != null && ids.All(now.HasAchievement)) Log(I18n.T("log.unlocked", ids.Length));
         }
 
         void ShowCopyMenu()

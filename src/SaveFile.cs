@@ -173,6 +173,33 @@ namespace IsaacSaveManager
             return copy;
         }
 
+        // Logros que solo se consiguen jugando las Daily Challenges o en línea (Repentance+).
+        // Ids de resources/achievements.xml (v1.9.7.19), contrastados con la wiki el 21/12/2026.
+        public static readonly int[] DailyAchievements = { 325, 336, 354 };   // Dedication, The Marathon, Broken Modem
+        public static readonly int[] OnlineAchievements = { 638, 639, 640 };  // Play Online, Win Online, Win Online Daily
+
+        public bool HasAchievement(int id) { var a = Block(AchievementsBlock); return id > 0 && id < a.Count && a.Data[id] != 0; }
+        public bool SupportsAchievement(int id) => id > 0 && id < Block(AchievementsBlock).Count;
+
+        /// <summary>
+        /// Devuelve una copia con esos logros marcados como conseguidos (el juego usa 1), en el mismo
+        /// formato y versión. Los que esta versión no tiene se ignoran. No modifica esta instancia.
+        /// </summary>
+        public SaveFile WithAchievements(IEnumerable<int> ids)
+        {
+            var copy = new SaveFile
+            {
+                field10 = (byte[])field10.Clone(),
+                trailer = (byte[])trailer.Clone(),
+                blocks = blocks.Select(b => b.Clone()).ToList(),
+                Format = Format,
+            };
+            var a = copy.Block(AchievementsBlock);
+            foreach (int id in ids) if (id > 0 && id < a.Count) a.Data[id] = 1;
+            copy.Raw = copy.Build();
+            return copy;
+        }
+
         public SaveSummary Summarize()
         {
             var a = Block(AchievementsBlock);
